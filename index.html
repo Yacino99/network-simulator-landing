@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4f6">
+  <title>Network Simulator : simulateur réseau en ligne et tutoriel</title>
+  <link rel="canonical" href="https://network-simulator.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Accédez à Network Simulator dans votre navigateur. Ce tutoriel illustré vous apprend à créer un réseau, configurer les IP et tester la connectivité.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://network-simulator.com/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Network Simulator : simulateur réseau en ligne et tutoriel">
+  <meta property="og:description" content="Accédez au simulateur réseau en ligne, puis suivez un tutoriel illustré pour créer une topologie, configurer les IP et tester la connectivité.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Network Simulator : simulateur réseau en ligne et tutoriel">
+  <meta name="twitter:description" content="Accédez au simulateur réseau en ligne, puis suivez un tutoriel illustré pour créer une topologie, configurer les IP et tester la connectivité.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Network Simulator : simulateur réseau en ligne et tutoriel",
+        "description": "Accédez directement au simulateur de réseau en ligne et suivez un tutoriel illustré pour apprendre à construire et tester un réseau.",
+        "inLanguage": "fr-FR",
+        "about": { "@id": "https://app.network-simulator.com/#software" },
+        "mainEntity": { "@id": "#tutorial" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://app.network-simulator.com/#software",
+        "name": "Network Simulator",
+        "url": "https://app.network-simulator.com/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Navigateur web",
+        "description": "Simulateur de réseau en ligne pour créer des topologies, configurer des équipements et observer des échanges réseau."
+      },
+      {
+        "@type": "LearningResource",
+        "@id": "#tutorial",
+        "name": "Tutoriel Network Simulator : guide pas à pas",
+        "description": "Guide illustré en français pour découvrir l'interface, construire un réseau, configurer les adresses IP, tester la connectivité et observer les paquets.",
+        "learningResourceType": "Tutoriel",
+        "educationalLevel": "Débutant",
+        "inLanguage": "fr-FR",
+        "about": { "@id": "https://app.network-simulator.com/#software" },
+        "teaches": [
+          "Créer une topologie réseau avec des routeurs, des switches et des ordinateurs",
+          "Configurer les adresses IP et les passerelles",
+          "Tester la connectivité avec ping et observer les paquets en simulation"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fr-FR",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Le ping échoue, que vérifier ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lisez le message : il indique l'équipement où le paquet s'est arrêté. Vérifiez ensuite, dans l'ordre : le câblage (pas de câble en pointillés), les adresses et masques (même réseau), la passerelle des PC, puis la table de routage de chaque routeur (show ip route)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Un triangle ⚠ reste affiché sur un équipement",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sélectionnez l'équipement : l'encart rouge de la section Propriétés explique le problème (IP en conflit, passerelle hors sous-réseau, adresse invalide…). Corrigez avec Modifier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Je ne peux plus déplacer ni ajouter d'équipement",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vous êtes en mode Simulation : la topologie y est verrouillée. Repassez en Conception pour la modifier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Les commandes http, nslookup, echo ou tcp ne répondent pas",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elles ne fonctionnent qu'en mode Simulation et demandent un serveur configuré (service web, DNS ou echo) sur une machine joignable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mes topologies ont disparu",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elles sont liées au navigateur. Pensez à Exporter régulièrement vos topologies en .json."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="hero" id="haut">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">Simulateur réseau en ligne · Guide débutant</p>
+      <h1>Créez votre premier réseau avec <span class="grad">Network Simulator</span></h1>
+      <p class="lead">Lancez le simulateur directement dans votre navigateur, puis apprenez à construire une topologie,
+        configurer les adresses IP et observer les échanges réseau grâce à notre tutoriel illustré.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--launch" href="https://app.network-simulator.com/">Lancer Network Simulator <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="#presentation">Voir le tutoriel pas à pas <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong>11</strong> étapes illustrées</li>
+        <li><strong>≈ 30 min</strong> de prise en main</li>
+        <li>Sans installation</li>
+      </ul>
+    </div>
+    <figure class="hero__preview">
+      <img src="images/06-reseau-cable.webp" alt="Exemple de topologie avec un routeur, un switch et deux ordinateurs dans Network Simulator" fetchpriority="high">
+      <figcaption>Exemple de réseau construit dans le simulateur</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sommaire -->
+  <nav class="toc" aria-label="Sommaire">
+    <button class="toc__toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-list">Sommaire</button>
+    <ol class="toc__list" id="toc-list">
+      <li><a href="#presentation">Présentation</a></li>
+      <li><a href="#interface">Découvrir l'interface</a></li>
+      <li><a href="#etape-1">1. Poser des équipements</a></li>
+      <li><a href="#etape-2">2. Relier par des câbles</a></li>
+      <li><a href="#etape-3">3. Configurer les adresses IP</a></li>
+      <li><a href="#etape-4">4. Tester avec un ping</a></li>
+      <li><a href="#etape-5">5. Utiliser la console</a></li>
+      <li><a href="#etape-6">6. Topologie prête à l'emploi et routage</a></li>
+      <li><a href="#etape-7">7. Simuler une panne de câble</a></li>
+      <li><a href="#etape-8">8. Le mode Simulation</a></li>
+      <li><a href="#etape-9">9. Le bureau des machines</a></li>
+      <li><a href="#etape-10">10. Sauvegarder et partager</a></li>
+      <li><a href="#etape-11">11. Les scénarios guidés</a></li>
+      <li><a href="#astuces">Astuces et dépannage</a></li>
+    </ol>
+  </nav>
+
+  <main class="content">
+
+    <!-- PRÉSENTATION -->
+    <section id="presentation" class="section">
+      <h2>Présentation</h2>
+      <p>Network Simulator est un <strong>simulateur de réseau en ligne pensé pour l'enseignement</strong>.
+        Là où Filius ou Packet Tracer demandent une installation sur chaque poste, ici tout se passe dans
+        le navigateur : élèves et enseignants ouvrent l'adresse et commencent à travailler.</p>
+
+      <figure class="shot" data-caption="La page d'accueil : le projet, ses objectifs et le bouton « Commencer à simuler ».">
+        <img src="images/01-accueil.webp" alt="Page d'accueil de Network Simulator" loading="lazy">
+      </figure>
+
+      <p>La page d'accueil présente le projet et liste les fonctionnalités principales. En bas, le bouton
+        <kbd class="ui">Commencer à simuler</kbd> ouvre l'espace de travail. Le sélecteur <kbd class="ui">FR / EN</kbd>,
+        en haut à droite, change la langue de toute l'interface.</p>
+
+      <figure class="shot" data-caption="Les fonctionnalités actuelles et le bouton d'accès au simulateur.">
+        <img src="images/02-accueil-fonctionnalites.webp" alt="Liste des fonctionnalités et bouton Commencer à simuler" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- INTERFACE -->
+    <section id="interface" class="section">
+      <h2>Découvrir l'interface</h2>
+      <p>L'espace de travail se divise en deux zones : une <strong>barre latérale</strong> à gauche, qui réunit
+        tous les outils, et le <strong>plan</strong> (le canevas) à droite, où l'on dessine le réseau.</p>
+
+      <figure class="shot" data-caption="L'espace de travail vide, en mode Conception.">
+        <img src="images/03-interface-vide.webp" alt="Interface vide du simulateur" loading="lazy">
+      </figure>
+
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Équipements</h3>
+          <p>Routeur, Switch, Hub, PC, Serveur et Imprimante. Un clic ajoute l'équipement sur le plan.</p>
+        </article>
+        <article class="card">
+          <h3>Conception / Simulation</h3>
+          <p>On <em>construit</em> en mode Conception, puis on <em>observe les paquets</em> en mode Simulation.</p>
+        </article>
+        <article class="card">
+          <h3>Outils</h3>
+          <p>Annuler / Rétablir, Sélectionner, Connecter, Générer, Exporter, Importer, Mes topologies, Scénarios guidés, Supprimer, Console, Tout effacer.</p>
+        </article>
+        <article class="card">
+          <h3>Test Ping et Propriétés</h3>
+          <p>Plus bas dans la barre latérale : le panneau de test de connectivité et la fiche de l'équipement sélectionné.</p>
+        </article>
+      </div>
+
+      <figure class="shot" data-caption="La barre latérale : bascule Conception / Simulation et tous les outils.">
+        <img src="images/14-outils.webp" alt="Panneau des outils dans la barre latérale" loading="lazy">
+      </figure>
+
+      <div class="callout callout--info">
+        <p><strong>Le bandeau « Mode »</strong>, en haut du plan, rappelle toujours l'outil actif
+          (« Mode : Sélection », « Mode : Connexion »…) et l'astuce du moment.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 1 -->
+    <section id="etape-1" class="section step" data-step="1">
+      <h2>Poser des équipements</h2>
+      <p>Nous allons construire un petit réseau local : <strong>un routeur, un switch et deux PC</strong>.</p>
+      <ol class="howto">
+        <li>Dans la liste <strong>Équipements</strong>, cliquez sur <kbd class="ui">Routeur</kbd>. Il apparaît au centre du plan sous le nom <code>Routeur1</code>.</li>
+        <li>Cliquez ensuite sur <kbd class="ui">Switch</kbd>, puis deux fois sur <kbd class="ui">PC</kbd>.</li>
+        <li>Les équipements se superposent au centre : <strong>faites-les glisser</strong> avec la souris pour les disposer (le routeur en haut, le switch au milieu, les PC en bas).</li>
+      </ol>
+
+      <figure class="shot" data-caption="Les quatre équipements posés et disposés sur le plan.">
+        <img src="images/04-equipements-poses.webp" alt="Routeur, switch et deux PC disposés sur le plan" loading="lazy">
+      </figure>
+
+      <div class="callout callout--tip">
+        <p><strong>Les petits triangles orange ⚠</strong> à côté des équipements signalent un avertissement de configuration.
+          C'est normal à ce stade : nous les ferons disparaître à l'étape 3.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 -->
+    <section id="etape-2" class="section step" data-step="2">
+      <h2>Relier les équipements par des câbles</h2>
+      <ol class="howto">
+        <li>Dans <strong>Outils</strong>, cliquez sur <kbd class="ui">Connecter</kbd> (le bouton devient vert, le bandeau affiche « Mode : Connexion »).</li>
+        <li>Cliquez sur le <strong>premier équipement</strong> (par exemple <code>Routeur1</code>) : un câble rouge en pointillés suit votre souris.</li>
+        <li>Cliquez sur le <strong>second équipement</strong> (<code>Switch1</code>) : le câble devient une ligne grise continue.</li>
+        <li>Recommencez pour relier <code>Switch1</code> à <code>PC1</code>, puis <code>Switch1</code> à <code>PC2</code>.</li>
+        <li>Revenez à l'outil <kbd class="ui">Sélectionner</kbd> pour pouvoir de nouveau déplacer et choisir les équipements.</li>
+      </ol>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Pendant le tracé : le câble en pointillés rouges suit la souris.">
+          <img src="images/05-cable-en-cours.webp" alt="Câble en cours de tracé entre le routeur et le switch" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Le réseau câblé : routeur, switch et deux PC.">
+          <img src="images/06-reseau-cable.webp" alt="Réseau entièrement câblé" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="callout callout--info">
+        <p><strong>Annuler une erreur :</strong> <kbd>Ctrl</kbd> + <kbd>Z</kbd> annule la dernière action
+          (équipement, câble ou configuration) et <kbd>Ctrl</kbd> + <kbd>Y</kbd> la rétablit.
+          Les boutons <kbd class="ui">Annuler</kbd> / <kbd class="ui">Rétablir</kbd> font la même chose.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 -->
+    <section id="etape-3" class="section step" data-step="3">
+      <h2>Configurer les adresses IP</h2>
+      <p>Cliquez sur un équipement : sa fiche apparaît dans la section <strong>Propriétés</strong>, en bas de la barre
+        latérale (faites défiler la barre si besoin). Chaque équipement reçoit une adresse par défaut, ce qui peut
+        provoquer des conflits.</p>
+
+      <figure class="shot" data-caption="PC1 sélectionné : l'encart rouge signale un conflit d'adresse IP avec Routeur1.">
+        <img src="images/07-proprietes-avertissement.webp" alt="Panneau Propriétés de PC1 avec un avertissement de conflit IP" loading="lazy">
+      </figure>
+
+      <p>Ici, <code>PC1</code> et <code>Routeur1</code> ont la même adresse <code>192.168.1.11</code> : le simulateur l'indique par
+        un encart rouge « IP en conflit ». La fiche affiche aussi les <strong>domaines de collision et de diffusion</strong>
+        (couche 2) dont fait partie la machine.</p>
+
+      <ol class="howto">
+        <li>Cliquez sur <kbd class="ui">Modifier</kbd>, à droite du titre Propriétés.</li>
+        <li>Renseignez les champs : <strong>Nom</strong>, <strong>IP</strong>, <strong>Masque</strong>, <strong>Passerelle</strong> et, si besoin, <strong>Serveur DNS</strong>. Pour PC1, saisissez l'IP <code>192.168.1.10</code>.</li>
+        <li>Cliquez sur <kbd class="ui ok">Sauvegarder</kbd>. L'avertissement disparaît du plan.</li>
+      </ol>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Le formulaire d'édition, avec les boutons Sauvegarder et Annuler.">
+          <img src="images/08-edition-ip.webp" alt="Formulaire d'édition de l'adresse IP de PC1" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="La fiche d'un routeur : table de routage, NAT et pare-feu.">
+          <img src="images/09-proprietes-routeur.webp" alt="Propriétés du routeur avec table de routage, NAT et pare-feu" loading="lazy">
+        </figure>
+      </div>
+
+      <p>La fiche d'un <strong>routeur</strong> est plus riche : bouton <kbd class="ui">Afficher la table de routage</kbd>,
+        option <strong>NAT (masquerade)</strong> et <strong>pare-feu</strong> (filtrage du trafic relayé, actif en mode Simulation).
+        Sur un PC, la case <strong>« Obtenir une IP par DHCP »</strong> permet de recevoir l'adresse automatiquement d'un serveur DHCP.</p>
+
+      <div class="callout callout--tip">
+        <p><strong>Règle d'or :</strong> deux machines d'un même réseau doivent partager le même préfixe
+          (ex. <code>192.168.1.x</code> avec le masque <code>255.255.255.0</code>) et avoir chacune une adresse différente.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 -->
+    <section id="etape-4" class="section step" data-step="4">
+      <h2>Tester la connectivité avec un ping</h2>
+      <ol class="howto">
+        <li>Dans le panneau <strong>Test Ping</strong>, choisissez l'<strong>équipement source</strong> (<code>PC1</code>).</li>
+        <li>Saisissez l'<strong>IP de destination</strong> (<code>192.168.1.12</code>, l'adresse de PC2).</li>
+        <li>Cochez éventuellement <strong>« Afficher la console automatiquement »</strong> pour voir le détail dans un terminal.</li>
+        <li>Cliquez sur <kbd class="ui ok">Test Ping</kbd>.</li>
+      </ol>
+
+      <figure class="shot" data-caption="Le panneau Test Ping prêt à être lancé.">
+        <img src="images/10-test-ping-formulaire.webp" alt="Panneau Test Ping rempli" loading="lazy">
+      </figure>
+
+      <p>Le résultat s'affiche dans une notification (en haut à droite) et, si vous l'avez demandé, dans la console.
+        On y lit la route trouvée, les 4 réponses, les statistiques, la mise à jour de la <strong>table ARP</strong> et
+        même l'<strong>apprentissage des adresses MAC par le switch</strong> (avec la diffusion, ou <em>flooding</em>, quand
+        l'adresse est encore inconnue).</p>
+
+      <figure class="shot" data-caption="Ping réussi : 4 paquets envoyés, 4 reçus, 0 % de perte.">
+        <img src="images/11-ping-resultat.webp" alt="Résultat d'un ping réussi dans la console et la notification" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ÉTAPE 5 -->
+    <section id="etape-5" class="section step" data-step="5">
+      <h2>Utiliser la console</h2>
+      <p>Sélectionnez une machine puis cliquez sur <kbd class="ui">Console</kbd> dans les outils (ou lancez un ping avec
+        l'affichage automatique). Tapez <code>help</code> pour obtenir la liste des commandes.</p>
+
+      <figure class="shot" data-caption="La commande help liste toutes les commandes disponibles.">
+        <img src="images/12-console-help.webp" alt="Console affichant la liste des commandes" loading="lazy">
+      </figure>
+
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Commande</th><th>À quoi elle sert</th></tr></thead>
+          <tbody>
+            <tr><td><code class="copy">ping 192.168.1.12</code></td><td>Envoyer un ping (un nom est résolu via le DNS de l'hôte).</td></tr>
+            <tr><td><code class="copy">ipconfig</code></td><td>Afficher la configuration IP de la machine.</td></tr>
+            <tr><td><code class="copy">traceroute 192.168.2.10</code></td><td>Afficher les routeurs traversés (alias : <code>tracert</code>).</td></tr>
+            <tr><td><code class="copy">show ip route</code></td><td>Afficher la table de routage.</td></tr>
+            <tr><td><code class="copy">show arp</code></td><td>Afficher la table ARP.</td></tr>
+            <tr><td><code class="copy">show mac</code></td><td>Afficher l'adresse MAC.</td></tr>
+            <tr><td><code class="copy">nslookup www.exemple.fr</code></td><td><span class="tag">Simulation</span> Résoudre un nom via le serveur DNS.</td></tr>
+            <tr><td><code class="copy">http 192.168.1.20 /</code></td><td><span class="tag">Simulation</span> Requête HTTP GET vers un serveur web (port 80).</td></tr>
+            <tr><td><code class="copy">echo 192.168.1.20 bonjour</code></td><td><span class="tag">Simulation</span> Datagramme UDP vers un serveur echo.</td></tr>
+            <tr><td><code class="copy">tcp 192.168.1.20 bonjour</code></td><td><span class="tag">Simulation</span> Connexion TCP (port 7 par défaut).</td></tr>
+            <tr><td><code class="copy">clear</code> · <code class="copy">help</code></td><td>Effacer l'écran · afficher l'aide.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Cliquez sur une commande pour la copier. Les adresses des exemples sont à adapter à votre réseau.</p>
+
+      <figure class="shot" data-caption="ipconfig puis show arp : la table ARP contient maintenant l'adresse MAC de PC2.">
+        <img src="images/13-console-ipconfig-arp.webp" alt="Résultat des commandes ipconfig et show arp" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ÉTAPE 6 -->
+    <section id="etape-6" class="section step" data-step="6">
+      <h2>Topologie prête à l'emploi et routage</h2>
+      <p>Pour aller plus vite, le bouton <kbd class="ui violet">Générer topologie</kbd> construit un réseau complet :</p>
+      <ul class="bullets">
+        <li><strong>LAN A</strong> <code>192.168.1.0/24</code> : PC1, PC2 ;</li>
+        <li><strong>LAN B</strong> <code>192.168.2.0/24</code> : PC3, PC4 ;</li>
+        <li><strong>2 routeurs</strong> reliés par le réseau <code>10.0.0.0/24</code>, avec le <strong>routage dynamique</strong> activé.</li>
+      </ul>
+
+      <figure class="shot" data-caption="La topologie générée : deux réseaux locaux reliés par deux routeurs.">
+        <img src="images/18-topologie-generee.webp" alt="Topologie générée avec deux routeurs, deux switches et quatre PC" loading="lazy">
+      </figure>
+
+      <div class="callout callout--info">
+        <p><strong>Naviguer sur le plan :</strong> la <strong>molette</strong> de la souris zoome ou dézoome,
+          et un <strong>glisser sur une zone vide</strong> déplace la vue.</p>
+      </div>
+
+      <h3>Lire une table de routage</h3>
+      <p>Sélectionnez <code>Routeur1</code> puis cliquez sur <kbd class="ui">Afficher la table de routage</kbd>. On y voit les réseaux
+        <em>directement connectés</em> et ceux appris des autres routeurs. La case <strong>Routage dynamique</strong> active ou
+        désactive cette propagation, et le bouton <kbd class="ui ok">+ Route statique</kbd> permet d'ajouter une route à la main.</p>
+
+      <figure class="shot" data-caption="Table de routage de Routeur1 : 192.168.1.0 et 10.0.0.0 sont connectés, 192.168.2.0 est appris.">
+        <img src="images/19-table-routage.webp" alt="Table de routage de Routeur1" loading="lazy">
+      </figure>
+
+      <h3>Ping et traceroute entre deux réseaux</h3>
+      <p>Lancez un Test Ping de <code>PC1</code> vers <code>192.168.2.10</code> (PC3). Le chemin passe par les deux routeurs :
+        <code>PC1 → Routeur1 → Routeur2 → PC3</code>. Si la console n'est pas affichée automatiquement, le
+        <strong>chemin emprunté clignote en rouge</strong> sur le plan.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Le chemin du ping clignote en rouge sur le plan.">
+          <img src="images/22-chemin-rouge.webp" alt="Chemin du ping surligné en rouge" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="traceroute montre chaque saut ; show ip route montre la passerelle par défaut du PC.">
+          <img src="images/21-traceroute.webp" alt="Commande traceroute et show ip route" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 7 -->
+    <section id="etape-7" class="section step" data-step="7">
+      <h2>Simuler une panne de câble</h2>
+      <p>En mode Conception, un <strong>clic droit sur un câble</strong> le débranche (il devient pointillé). Un nouveau clic droit le rebranche.
+        Le routage se recalcule aussitôt, ce qui permet de montrer l'effet d'une coupure.</p>
+
+      <figure class="shot" data-caption="Câble Routeur1–Routeur2 débranché : le ping échoue et le simulateur explique pourquoi.">
+        <img src="images/23-cable-debranche.webp" alt="Câble débranché entre les deux routeurs et ping en échec" loading="lazy">
+      </figure>
+
+      <p>Le message d'échec est pédagogique : il indique où le paquet s'est arrêté (« Routeur1 : aucune route vers 192.168.2.10 »)
+        et quoi vérifier (tables de routage, passerelles).</p>
+    </section>
+
+    <!-- ÉTAPE 8 -->
+    <section id="etape-8" class="section step" data-step="8">
+      <h2>Le mode Simulation : voir les paquets circuler</h2>
+      <p>Cliquez sur <kbd class="ui violet">Simulation</kbd> (à côté de Conception). La topologie est alors <strong>verrouillée</strong>
+        et une barre de contrôle du temps apparaît en haut du plan, ainsi que le panneau <strong>Échange de données</strong> en bas.</p>
+
+      <figure class="shot" data-caption="Le mode Simulation : barre de contrôle du temps en haut, journal en bas.">
+        <img src="images/24-mode-simulation.webp" alt="Interface en mode Simulation" loading="lazy">
+      </figure>
+
+      <div class="grid-cards grid-cards--3">
+        <article class="card"><h3>▶ / ⏸</h3><p>Lancer ou mettre en pause l'horloge de simulation.</p></article>
+        <article class="card"><h3>⏭ Pas à pas</h3><p>Avancer d'un seul événement pour décortiquer un échange.</p></article>
+        <article class="card"><h3>Vitesse</h3><p>De 0,25× à 4×. En classe, 0,5× est très lisible.</p></article>
+      </div>
+
+      <p>Lancez un ping depuis le panneau <strong>Test Ping</strong> (ou la console) : de <strong>petits points colorés</strong> glissent sur
+        les câbles, une couleur par protocole (orange pour ARP, bleu pour ICMP…). Le journal liste chaque événement avec
+        son horodatage, l'équipement et l'action (émet, relaie, ARP…).</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Les trames ARP (points orange) se déplacent sur les câbles.">
+          <img src="images/25-trames-animees.webp" alt="Trames animées sur les câbles" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Le journal « Échange de données » : requête ARP, réponse, puis envoi du paquet ICMP.">
+          <img src="images/26-journal-echange.webp" alt="Journal des échanges de données" loading="lazy">
+        </figure>
+      </div>
+
+      <h3>Inspecter un paquet couche par couche</h3>
+      <p>Mettez en pause, puis <strong>cliquez sur une ligne du journal</strong> (ou sur un paquet du plan) : l'inspecteur, à droite,
+        déplie ses couches comme un Wireshark simplifié : <strong>Ethernet</strong> (MAC source et destination),
+        <strong>IP</strong> (adresses, TTL, protocole), puis <strong>ICMP</strong>, <strong>UDP</strong>, <strong>TCP</strong>…</p>
+
+      <figure class="shot" data-caption="Inspecteur : couche IP (TTL 63 après un routeur) et couche ICMP (echo-request).">
+        <img src="images/28-inspecteur-couches.webp" alt="Inspecteur de paquet avec les couches IP et ICMP" loading="lazy">
+      </figure>
+
+      <div class="callout callout--tip">
+        <p><strong>À observer avec les élèves :</strong> le TTL diminue de 1 à chaque routeur (64 → 63 → 62) et une requête ARP
+          précède le premier paquet vers chaque nouvelle adresse.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 9 -->
+    <section id="etape-9" class="section step" data-step="9">
+      <h2>Le bureau des machines</h2>
+      <p>En mode Simulation, <strong>double-cliquez sur un PC</strong> : son bureau s'ouvre, avec des logiciels comme sur un vrai ordinateur.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Le bureau de PC1 : Terminal, Navigateur, Éditeur de texte.">
+          <img src="images/29-bureau.webp" alt="Bureau de PC1 avec ses logiciels" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="« Gérer les logiciels » : cochez pour installer, décochez pour désinstaller.">
+          <img src="images/30-gerer-logiciels.webp" alt="Gestionnaire de logiciels du bureau" loading="lazy">
+        </figure>
+      </div>
+
+      <ul class="bullets">
+        <li><strong>Terminal</strong> : la ligne de commande (ping, http, nslookup…).</li>
+        <li><strong>Navigateur</strong> : saisissez une adresse (ex. <code>192.168.1.9/</code> ou <code>www.exemple.fr/contact</code>) et cliquez sur <kbd class="ui">Aller</kbd> pour consulter un serveur web du réseau.</li>
+        <li><strong>Éditeur de texte</strong> : crée et modifie des fichiers sur le disque de la machine. Sur un serveur web, ce sont ces fichiers qui sont servis (ex. <code>/index.html</code>).</li>
+        <li><strong>Client mail</strong> : envoie et relève des courriels (SMTP / POP3).</li>
+      </ul>
+
+      <div class="duo">
+        <figure class="shot" data-caption="L'éditeur de texte et le fichier /lisez-moi.txt présent sur chaque machine.">
+          <img src="images/31-editeur-texte.webp" alt="Éditeur de texte de PC1" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Le navigateur intégré : barre d'adresse, bouton Aller et retour.">
+          <img src="images/32-navigateur.webp" alt="Navigateur intégré à la machine simulée" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 10 -->
+    <section id="etape-10" class="section step" data-step="10">
+      <h2>Sauvegarder et partager</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Mes topologies</h3>
+          <p>Enregistre la topologie <strong>sous un nom</strong> dans ce navigateur, pour la recharger plus tard. Pratique pour garder plusieurs TP.</p>
+        </article>
+        <article class="card">
+          <h3>Exporter / Importer</h3>
+          <p><kbd class="ui">Exporter topologie</kbd> produit un fichier <code>.json</code> à envoyer ou à archiver ; <kbd class="ui">Importer topologie</kbd> le recharge.</p>
+        </article>
+      </div>
+
+      <figure class="shot" data-caption="Mes topologies : donnez un nom puis cliquez sur Enregistrer.">
+        <img src="images/15-mes-topologies.webp" alt="Fenêtre Mes topologies" loading="lazy">
+      </figure>
+
+      <div class="callout callout--warn">
+        <p><strong>Attention :</strong> « Mes topologies » est rangé dans le <strong>navigateur</strong> (localStorage). Sur un autre ordinateur,
+          ou après effacement des données du navigateur, elles ne sont plus là. Pour garder ou transmettre un travail,
+          utilisez <strong>Exporter</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 11 -->
+    <section id="etape-11" class="section step" data-step="11">
+      <h2>Les scénarios guidés</h2>
+      <p>Le bouton <kbd class="ui">Scénarios guidés</kbd> propose des exercices avec <strong>correction automatique</strong>.
+        Trois scénarios sont fournis, dont « Relier deux LAN par un routeur » et « Publier un serveur web ».
+        Le bouton <kbd class="ui">+ Nouveau scénario</kbd> permet à l'enseignant de créer les siens.</p>
+
+      <figure class="shot" data-caption="Un scénario : énoncé, objectif, astuce et bouton Vérifier.">
+        <img src="images/16-scenarios.webp" alt="Fenêtre des scénarios guidés" loading="lazy">
+      </figure>
+
+      <p>Cliquez sur <kbd class="ui ok">Vérifier</kbd> : le simulateur lance les tests en arrière-plan sur votre topologie et coche chaque critère.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="« Pas encore » : avec un seul LAN, PC1 ne peut pas joindre 192.168.2.10.">
+          <img src="images/17-scenario-echec.webp" alt="Vérification du scénario en échec" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="« Scénario réussi » avec la topologie à deux LAN.">
+          <img src="images/33-scenario-reussi.webp" alt="Vérification du scénario réussie" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ASTUCES -->
+    <section id="astuces" class="section">
+      <h2>Astuces et dépannage</h2>
+
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Geste</th><th>Effet</th></tr></thead>
+          <tbody>
+            <tr><td>Clic sur un équipement de la liste</td><td>Ajoute l'équipement au centre du plan</td></tr>
+            <tr><td>Glisser un équipement</td><td>Le déplacer</td></tr>
+            <tr><td>Molette sur le plan</td><td>Zoom avant / arrière</td></tr>
+            <tr><td>Glisser une zone vide</td><td>Déplacer la vue</td></tr>
+            <tr><td>Clic droit sur un câble</td><td>Débrancher / rebrancher</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Annuler / rétablir</td></tr>
+            <tr><td>Double-clic sur un PC (mode Simulation)</td><td>Ouvrir son bureau</td></tr>
+            <tr><td><kbd class="ui">Supprimer</kbd> · <kbd class="ui">Tout effacer</kbd></td><td>Retirer l'équipement sélectionné · vider le plan</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Le ping échoue, que vérifier ?</summary>
+          <p>Lisez le message : il indique l'équipement où le paquet s'est arrêté. Vérifiez ensuite, dans l'ordre : le câblage
+            (pas de câble en pointillés), les adresses et masques (même réseau), la passerelle des PC, puis la table de routage
+            de chaque routeur (<code>show ip route</code>).</p>
+        </details>
+        <details>
+          <summary>Un triangle ⚠ reste affiché sur un équipement</summary>
+          <p>Sélectionnez l'équipement : l'encart rouge de la section Propriétés explique le problème (IP en conflit, passerelle hors
+            sous-réseau, adresse invalide…). Corrigez avec <kbd class="ui">Modifier</kbd>.</p>
+        </details>
+        <details>
+          <summary>Je ne peux plus déplacer ni ajouter d'équipement</summary>
+          <p>Vous êtes en mode <strong>Simulation</strong> : la topologie y est verrouillée. Repassez en <strong>Conception</strong> pour la modifier.</p>
+        </details>
+        <details>
+          <summary>Les commandes http, nslookup, echo ou tcp ne répondent pas</summary>
+          <p>Elles ne fonctionnent qu'en <strong>mode Simulation</strong> et demandent un serveur configuré (service web, DNS ou echo)
+            sur une machine joignable.</p>
+        </details>
+        <details>
+          <summary>Mes topologies ont disparu</summary>
+          <p>Elles sont liées au navigateur. Pensez à <strong>Exporter</strong> régulièrement vos topologies en <code>.json</code>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section outro">
+      <h2>À vous de jouer</h2>
+      <p>Vous savez maintenant construire, configurer, tester et observer un réseau. Lancez-vous dans le scénario
+        « Publier un serveur web » pour aller plus loin.</p>
+      <a class="btn btn--primary" href="https://app.network-simulator.com/">Lancer Network Simulator ↗</a>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Tutoriel réalisé à partir de l'interface de <a href="https://app.network-simulator.com/" target="_blank" rel="noopener">app.network-simulator.com</a> · décembre 2026.
+    Les captures reflètent la version en ligne à cette date.</p>
+</footer>
+
+<a href="#haut" class="to-top" id="to-top" aria-label="Revenir en haut">↑</a>
+
+<!-- Visionneuse -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Capture agrandie" hidden>
+  <button class="lightbox__close" id="lb-close" aria-label="Fermer">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Capture précédente">‹</button>
+  <figure class="lightbox__figure">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-caption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Capture suivante">›</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
