@@ -3,6 +3,7 @@
    ========================================================== */
 (function () {
   'use strict';
+  var isEnglish = document.documentElement.lang.toLowerCase().indexOf('en') === 0;
 
   /* 1. Numéro d'étape affiché dans le titre de chaque section */
   document.querySelectorAll('.step').forEach(function (sec) {
@@ -16,12 +17,12 @@
     var cap = fig.getAttribute('data-caption');
     if (cap && !fig.querySelector('figcaption')) {
       var fc = document.createElement('figcaption');
-      fc.textContent = 'Figure ' + (i + 1) + ' — ' + cap;
+      fc.textContent = (isEnglish ? 'Figure ' : 'Figure ') + (i + 1) + ' — ' + cap;
       fig.appendChild(fc);
     }
     fig.setAttribute('tabindex', '0');
     fig.setAttribute('role', 'button');
-    fig.setAttribute('aria-label', 'Agrandir : ' + (cap || 'capture'));
+    fig.setAttribute('aria-label', (isEnglish ? 'Expand: ' : 'Agrandir : ') + (cap || (isEnglish ? 'screenshot' : 'capture')));
   });
 
   /* 3. Visionneuse (clic pour agrandir, flèches, Échap) */
@@ -142,14 +143,14 @@
     document.body.removeChild(ta);
   }
   document.querySelectorAll('code.copy').forEach(function (c) {
-    c.setAttribute('title', 'Cliquer pour copier');
+    c.setAttribute('title', isEnglish ? 'Click to copy' : 'Cliquer pour copier');
     c.setAttribute('tabindex', '0');
     function copy() {
       var text = c.textContent.trim();
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function () { notify('Copié : ' + text); },
-          function () { fallbackCopy(text); notify('Copié : ' + text); });
-      } else { fallbackCopy(text); notify('Copié : ' + text); }
+        navigator.clipboard.writeText(text).then(function () { notify((isEnglish ? 'Copied: ' : 'Copié : ') + text); },
+          function () { fallbackCopy(text); notify((isEnglish ? 'Copied: ' : 'Copié : ') + text); });
+      } else { fallbackCopy(text); notify((isEnglish ? 'Copied: ' : 'Copié : ') + text); }
     }
     c.addEventListener('click', copy);
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter') copy(); });

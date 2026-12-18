@@ -11,11 +11,18 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://network-simulator.com/">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="alternate" hreflang="fr" href="https://network-simulator.com/">
+  <link rel="alternate" hreflang="en" href="https://network-simulator.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://network-simulator.com/">
   <meta property="og:title" content="Network Simulator : simulateur réseau en ligne et tutoriel">
   <meta property="og:description" content="Accédez au simulateur réseau en ligne, puis suivez un tutoriel illustré pour créer une topologie, configurer les IP et tester la connectivité.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://network-simulator.com/images/06-reseau-cable.webp">
+  <meta property="og:image:alt" content="Exemple de topologie réseau câblée dans Network Simulator">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Network Simulator : simulateur réseau en ligne et tutoriel">
   <meta name="twitter:description" content="Accédez au simulateur réseau en ligne, puis suivez un tutoriel illustré pour créer une topologie, configurer les IP et tester la connectivité.">
+  <meta name="twitter:image" content="https://network-simulator.com/images/06-reseau-cable.webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,6 +57,40 @@
           "Créer une topologie réseau avec des routeurs, des switches et des ordinateurs",
           "Configurer les adresses IP et les passerelles",
           "Tester la connectivité avec ping et observer les paquets en simulation"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://network-simulator.com/#howto",
+        "name": "Créez votre premier réseau avec Network Simulator",
+        "description": "Tutoriel pas à pas pour ajouter des équipements, les relier, configurer leurs adresses IP et tester la connectivité.",
+        "inLanguage": "fr-FR",
+        "totalTime": "PT30M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Poser des équipements",
+            "text": "Ajoutez un routeur, un switch et deux PC sur le plan.",
+            "url": "https://network-simulator.com/#etape-1"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Relier les équipements par des câbles",
+            "text": "Connectez le routeur au switch, puis le switch aux deux PC.",
+            "url": "https://network-simulator.com/#etape-2"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Configurer les adresses IP",
+            "text": "Attribuez une adresse IP et un masque cohérents à chaque machine.",
+            "url": "https://network-simulator.com/#etape-3"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Tester avec un ping",
+            "text": "Vérifiez la connectivité entre PC1 et PC2 avec un ping.",
+            "url": "https://network-simulator.com/#etape-4"
+          }
         ]
       },
       {
@@ -108,6 +149,7 @@
 <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
 <header class="hero" id="haut">
+  <nav class="language-switch" aria-label="Sélecteur de langue"><a class="is-active" href="/" lang="fr" hreflang="fr" aria-current="page">FR</a><a href="/en/" lang="en" hreflang="en">EN</a></nav>
   <div class="hero__inner">
     <div class="hero__copy">
       <p class="eyebrow">Simulateur réseau en ligne · Guide débutant</p>
@@ -117,6 +159,7 @@
       <div class="hero__actions">
         <a class="btn btn--primary btn--launch" href="https://app.network-simulator.com/">Lancer Network Simulator <span aria-hidden="true">↗</span></a>
         <a class="btn btn--ghost" href="#presentation">Voir le tutoriel pas à pas <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--community" href="https://community.network-simulator.com/">Nous contacter, proposer une amélioration ou signaler un bug <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="hero__facts">
         <li><strong>11</strong> étapes illustrées</li>
@@ -594,6 +637,8 @@
       <p>Vous savez maintenant construire, configurer, tester et observer un réseau. Lancez-vous dans le scénario
         « Publier un serveur web » pour aller plus loin.</p>
       <a class="btn btn--primary" href="https://app.network-simulator.com/">Lancer Network Simulator ↗</a>
+      <p class="community-prompt">Une question, une idée d’amélioration ou un bug à signaler ?</p>
+      <a class="btn btn--community" href="https://community.network-simulator.com/">Contacter la communauté <span aria-hidden="true">↗</span></a>
     </section>
 
   </main>

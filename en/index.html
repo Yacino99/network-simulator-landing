@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f4f6">
+  <title>Network Simulator: Online Network Simulator and Tutorial</title>
+  <link rel="canonical" href="https://network-simulator.com/en/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Access Network Simulator in your browser and follow this illustrated guide to build a network, configure IP addresses, and test connectivity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://network-simulator.com/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <link rel="alternate" hreflang="fr" href="https://network-simulator.com/">
+  <link rel="alternate" hreflang="en" href="https://network-simulator.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://network-simulator.com/en/">
+  <meta property="og:title" content="Network Simulator: Online Network Simulator and Tutorial">
+  <meta property="og:description" content="Access the online network simulator, then follow an illustrated tutorial to build a topology, configure IP addresses, and test connectivity.">
+  <meta property="og:image" content="https://network-simulator.com/images/06-reseau-cable.webp">
+  <meta property="og:image:alt" content="Example of a wired network topology in Network Simulator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Network Simulator: Online Network Simulator and Tutorial">
+  <meta name="twitter:description" content="Access the online network simulator, then follow an illustrated tutorial to build a topology, configure IP addresses, and test connectivity.">
+  <meta name="twitter:image" content="https://network-simulator.com/images/06-reseau-cable.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Network Simulator: Online Network Simulator and Tutorial",
+        "description": "Access the online network simulator directly and follow an illustrated tutorial to learn how to build and test a network.",
+        "inLanguage": "en-US",
+        "about": { "@id": "https://app.network-simulator.com/#software" },
+        "mainEntity": { "@id": "#tutorial" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://app.network-simulator.com/#software",
+        "name": "Network Simulator",
+        "url": "https://app.network-simulator.com/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "description": "Online network simulator for creating topologies, configuring devices, and observing network traffic."
+      },
+      {
+        "@type": "LearningResource",
+        "@id": "#tutorial",
+        "name": "Network Simulator Tutorial: Step-by-Step Guide",
+        "description": "Illustrated guide in English for exploring the interface, building a network, configuring IP addresses, testing connectivity, and observing packets.",
+        "learningResourceType": "Tutorial",
+        "educationalLevel": "Beginner",
+        "inLanguage": "en-US",
+        "about": { "@id": "https://app.network-simulator.com/#software" },
+        "teaches": [
+          "Create a network topology with routers, switches, and computers",
+          "Configure IP addresses and gateways",
+          "Test connectivity with ping and observe packets in simulation"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://network-simulator.com/en/#howto",
+        "name": "Build Your First Network with Network Simulator",
+        "description": "Step-by-step tutorial to add devices, connect them, configure IP addresses, and test connectivity.",
+        "inLanguage": "en-US",
+        "totalTime": "PT30M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Add network devices",
+            "text": "Add a router, a switch, and two PCs to the canvas.",
+            "url": "https://network-simulator.com/en/#etape-1"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Connect devices with cables",
+            "text": "Connect the router to the switch, then connect the switch to both PCs.",
+            "url": "https://network-simulator.com/en/#etape-2"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Configure IP addresses",
+            "text": "Assign a consistent IP address and subnet mask to each machine.",
+            "url": "https://network-simulator.com/en/#etape-3"
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Test with ping",
+            "text": "Use ping to verify connectivity between PC1 and PC2.",
+            "url": "https://network-simulator.com/en/#etape-4"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "en-US",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Ping fails: what should I check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Read the message: it identifies where the packet stopped. Then check cabling, addresses and masks, PC gateways, and each router's routing table (show ip route)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A warning triangle remains on a device",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the device: the red Properties panel explains the issue (IP conflict, gateway outside the subnet, invalid address…). Fix it with Edit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I cannot move or add a device",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You are in Simulation mode: the topology is locked. Switch to Design to edit it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "The http, nslookup, echo, or tcp commands do not respond",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They only work in Simulation mode and require a configured web, DNS, or echo server on a reachable machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My topologies disappeared",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They are stored in the browser. Export your topologies as .json files regularly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="hero" id="haut">
+  <nav class="language-switch" aria-label="Language selector"><a href="../" lang="fr" hreflang="fr">FR</a><a class="is-active" href="/en/" lang="en" hreflang="en" aria-current="page">EN</a></nav>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">Online network simulator · Beginner guide</p>
+      <h1>Build your first network with <span class="grad">Network Simulator</span></h1>
+      <p class="lead">Launch the simulator directly in your browser, then learn to build a topology, configure IP addresses, and observe network traffic through our illustrated tutorial.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--launch" href="https://app.network-simulator.com/">Launch Network Simulator <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--ghost" href="#presentation">Follow the step-by-step tutorial <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--community" href="https://community.network-simulator.com/">Contact us, suggest an improvement, or report a bug <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="hero__facts">
+        <li><strong>11</strong> illustrated steps</li>
+        <li><strong>≈ 30 min</strong> getting started</li>
+        <li>No installation</li>
+      </ul>
+    </div>
+    <figure class="hero__preview">
+      <img src="../images/06-reseau-cable.webp" alt="Example topology with a router, switch, and two computers in Network Simulator" fetchpriority="high">
+      <figcaption>Example network built in the simulator</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Table of contents -->
+  <nav class="toc" aria-label="Table of contents">
+    <button class="toc__toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-list">Table of contents</button>
+    <ol class="toc__list" id="toc-list">
+      <li><a href="#presentation">Overview</a></li>
+      <li><a href="#interface">Explore the interface</a></li>
+      <li><a href="#etape-1">1. Add network devices</a></li>
+      <li><a href="#etape-2">2. Connect with cables</a></li>
+      <li><a href="#etape-3">3. Configure IP addresses</a></li>
+      <li><a href="#etape-4">4. Test with ping</a></li>
+      <li><a href="#etape-5">5. Use the console</a></li>
+      <li><a href="#etape-6">6. Ready-made topology and routing</a></li>
+      <li><a href="#etape-7">7. Simulate a cable failure</a></li>
+      <li><a href="#etape-8">8. Simulation mode</a></li>
+      <li><a href="#etape-9">9. The machine desktops</a></li>
+      <li><a href="#etape-10">10. Save and share</a></li>
+      <li><a href="#etape-11">11. Guided scenarios</a></li>
+      <li><a href="#astuces">Tips and troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <main class="content">
+
+    <!-- PRÉSENTATION -->
+    <section id="presentation" class="section">
+      <h2>Overview</h2>
+      <p>Network Simulator is an <strong>online network simulator designed for teaching</strong>.
+        Unlike Filius or Packet Tracer, which require installation on every computer, everything happens in
+        the browser: students and teachers open the address and start working.</p>
+
+      <figure class="shot" data-caption="Home page: project overview, goals, and the “Start simulating” button.">
+        <img src="../images/01-accueil.webp" alt="Network Simulator home page" loading="lazy">
+      </figure>
+
+      <p>The home page introduces the project and lists its main features. At the bottom, the
+        <kbd class="ui">Start simulating</kbd> button opens the workspace. The <kbd class="ui">FR / EN</kbd> selector
+        at the top right changes the language of the entire interface.</p>
+
+      <figure class="shot" data-caption="Current features and the simulator access button.">
+        <img src="../images/02-accueil-fonctionnalites.webp" alt="Feature list and Start Simulating button" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- INTERFACE -->
+    <section id="interface" class="section">
+      <h2>Explore the interface</h2>
+      <p>The workspace is divided into two areas: a <strong>sidebar</strong> on the left that contains
+        all tools, and the <strong>canvas</strong> on the right, where you build the network.</p>
+
+      <figure class="shot" data-caption="Empty workspace in Design mode.">
+        <img src="../images/03-interface-vide.webp" alt="Empty simulator interface" loading="lazy">
+      </figure>
+
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Devices</h3>
+          <p>Router, Switch, Hub, PC, Server, and Printer. One click adds the device to the canvas.</p>
+        </article>
+        <article class="card">
+          <h3>Design / Simulation</h3>
+          <p>You <em>build</em> in Design mode, then <em>observe packets</em> in Simulation mode.</p>
+        </article>
+        <article class="card">
+          <h3>Tools</h3>
+          <p>Undo / Redo, Select, Connect, Generate, Export, Import, My Topologies, Guided Scenarios, Delete, Console, Clear All.</p>
+        </article>
+        <article class="card">
+          <h3>Ping Test and Properties</h3>
+          <p>Lower in the sidebar: the connectivity test panel and the selected device properties.</p>
+        </article>
+      </div>
+
+      <figure class="shot" data-caption="Sidebar: Design / Simulation switch and all tools.">
+        <img src="../images/14-outils.webp" alt="Tools panel in the sidebar" loading="lazy">
+      </figure>
+
+      <div class="callout callout--info">
+        <p><strong>The “Mode” banner</strong> at the top of the canvas always shows the active tool
+          (“Mode: Select,” “Mode: Connect”…) and the current hint.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 1 -->
+    <section id="etape-1" class="section step" data-step="1">
+      <h2>Add network devices</h2>
+      <p>We will build a small local network: <strong>a router, a switch, and two PCs</strong>.</p>
+      <ol class="howto">
+        <li>In the <strong>Devices</strong> list, click <kbd class="ui">Router</kbd>. It appears in the center of the canvas under the name <code>Router1</code>.</li>
+        <li>Then click <kbd class="ui">Switch</kbd>, and click <kbd class="ui">PC</kbd> twice.</li>
+        <li>The devices overlap in the center: <strong>drag them</strong> with the mouse to arrange them (router at the top, switch in the middle, PCs at the bottom).</li>
+      </ol>
+
+      <figure class="shot" data-caption="The four devices added and arranged on the canvas.">
+        <img src="../images/04-equipements-poses.webp" alt="Router, switch, and two PCs arranged on the canvas" loading="lazy">
+      </figure>
+
+      <div class="callout callout--tip">
+        <p><strong>The small orange triangles ⚠</strong> beside devices indicate a configuration warning.
+          This is normal at this stage: we will remove them in step 3.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 2 -->
+    <section id="etape-2" class="section step" data-step="2">
+      <h2>Connect devices with cables</h2>
+      <ol class="howto">
+        <li>In <strong>Tools</strong>, click <kbd class="ui">Connect</kbd> (the button turns green and the banner shows “Mode: Connect”).</li>
+        <li>Click the <strong>first device</strong> (for example <code>Router1</code>): a red dashed cable follows your mouse.</li>
+        <li>Click the <strong>second device</strong> (<code>Switch1</code>): the cable becomes a solid gray line.</li>
+        <li>Repeat to connect <code>Switch1</code> to <code>PC1</code>, then <code>Switch1</code> to <code>PC2</code>.</li>
+        <li>Return to the <kbd class="ui">Select</kbd> tool so you can move and select devices again.</li>
+      </ol>
+
+      <div class="duo">
+        <figure class="shot" data-caption="While drawing: the red dashed cable follows the mouse.">
+          <img src="../images/05-cable-en-cours.webp" alt="Cable being drawn between router and switch" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Cabled network: router, switch, and two PCs.">
+          <img src="../images/06-reseau-cable.webp" alt="Fully cabled network" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="callout callout--info">
+        <p><strong>Undo a mistake :</strong> <kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes the last action
+          (device, cable, or configuration) and <kbd>Ctrl</kbd> + <kbd>Y</kbd> restores it.
+          The <kbd class="ui">Undo</kbd> / <kbd class="ui">Redo</kbd> buttons do the same.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 -->
+    <section id="etape-3" class="section step" data-step="3">
+      <h2>Configure IP addresses</h2>
+      <p>Click a device: its properties appear in the <strong>Properties</strong> section at the bottom of the sidebar
+        (scroll the sidebar if needed). Every device receives a default address, which may cause conflicts.</p>
+
+      <figure class="shot" data-caption="PC1 selected: the red panel reports an IP conflict with Router1.">
+        <img src="../images/07-proprietes-avertissement.webp" alt="PC1 Properties panel showing an IP conflict warning" loading="lazy">
+      </figure>
+
+      <p>Here, <code>PC1</code> and <code>Router1</code> have the same address, <code>192.168.1.11</code>. The simulator reports this with
+        a red “IP conflict” panel. The properties also show the machine's <strong>collision and broadcast domains</strong>
+        (Layer 2).</p>
+
+      <ol class="howto">
+        <li>Click <kbd class="ui">Edit</kbd> to the right of the Properties title.</li>
+        <li>Fill in <strong>Name</strong>, <strong>IP</strong>, <strong>Subnet mask</strong>, <strong>Gateway</strong>, and, if needed, <strong>DNS server</strong>. For PC1, enter IP <code>192.168.1.10</code>.</li>
+        <li>Click <kbd class="ui ok">Save</kbd>. The warning disappears from the canvas.</li>
+      </ol>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Editing form with Save and Cancel buttons.">
+          <img src="../images/08-edition-ip.webp" alt="PC1 IP address editing form" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Router properties: routing table, NAT, and firewall.">
+          <img src="../images/09-proprietes-routeur.webp" alt="Router properties with routing table, NAT, and firewall" loading="lazy">
+        </figure>
+      </div>
+
+      <p>A <strong>router</strong> has additional properties: <kbd class="ui">Show routing table</kbd>,
+        <strong>NAT (masquerade)</strong>, and <strong>firewall</strong> (filters relayed traffic in Simulation mode).
+        On a PC, <strong>“Get an IP address by DHCP”</strong> allows it to receive an address automatically from a DHCP server.</p>
+
+      <div class="callout callout--tip">
+        <p><strong>Golden rule:</strong> two machines on the same network must share the same prefix
+          (for example, <code>192.168.1.x</code> with mask <code>255.255.255.0</code>) and use different addresses.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 -->
+    <section id="etape-4" class="section step" data-step="4">
+      <h2>Test connectivity with ping</h2>
+      <ol class="howto">
+        <li>In the <strong>Ping Test</strong> panel, choose the <strong>source device</strong> (<code>PC1</code>).</li>
+        <li>Enter the <strong>Destination IP</strong> (<code>192.168.1.12</code>, PC2's address).</li>
+        <li>Optionally select <strong>“Automatically show console”</strong> to see details in a terminal.</li>
+        <li>Click <kbd class="ui ok">Ping Test</kbd>.</li>
+      </ol>
+
+      <figure class="shot" data-caption="Ping Test panel ready to run.">
+        <img src="../images/10-test-ping-formulaire.webp" alt="Ping Test panel populated" loading="lazy">
+      </figure>
+
+      <p>The result appears in a notification (top right) and, if requested, in the console.
+        It shows the route found, all 4 replies, statistics, the <strong>ARP table</strong> update, and
+        <strong>MAC address learning by the switch</strong> (including flooding while an address is unknown).</p>
+
+      <figure class="shot" data-caption="Ping successful: 4 packets sent, 4 received, 0% loss.">
+        <img src="../images/11-ping-resultat.webp" alt="Successful ping result in the console and notification" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ÉTAPE 5 -->
+    <section id="etape-5" class="section step" data-step="5">
+      <h2>Use the console</h2>
+      <p>Select a machine, then click <kbd class="ui">Console</kbd> in the tools (or run a ping with automatic display).
+        Type <code>help</code> to list the available commands.</p>
+
+      <figure class="shot" data-caption="The help command lists all available commands.">
+        <img src="../images/12-console-help.webp" alt="Console showing the command list" loading="lazy">
+      </figure>
+
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code class="copy">ping 192.168.1.12</code></td><td>Send a ping (a name is resolved through the host DNS).</td></tr>
+            <tr><td><code class="copy">ipconfig</code></td><td>Display the machine's IP configuration.</td></tr>
+            <tr><td><code class="copy">traceroute 192.168.2.10</code></td><td>Show the routers crossed (alias: <code>tracert</code>).</td></tr>
+            <tr><td><code class="copy">show ip route</code></td><td>Show routing table.</td></tr>
+            <tr><td><code class="copy">show arp</code></td><td>Display the ARP table.</td></tr>
+            <tr><td><code class="copy">show mac</code></td><td>Display the MAC address.</td></tr>
+            <tr><td><code class="copy">nslookup www.example.com</code></td><td><span class="tag">Simulation</span> Resolve a name through the DNS server.</td></tr>
+            <tr><td><code class="copy">http 192.168.1.20 /</code></td><td><span class="tag">Simulation</span> Send an HTTP GET request to a web server (port 80).</td></tr>
+            <tr><td><code class="copy">echo 192.168.1.20 hello</code></td><td><span class="tag">Simulation</span> Send a UDP datagram to an echo server.</td></tr>
+            <tr><td><code class="copy">tcp 192.168.1.20 hello</code></td><td><span class="tag">Simulation</span> Open a TCP connection (port 7 by default).</td></tr>
+            <tr><td><code class="copy">clear</code> · <code class="copy">help</code></td><td>Clear the screen · show help.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Click a command to copy it. Adapt the example addresses to your network.</p>
+
+      <figure class="shot" data-caption="ipconfig followed by show arp: the ARP table now contains PC2's MAC address.">
+        <img src="../images/13-console-ipconfig-arp.webp" alt="Results of ipconfig and show arp" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ÉTAPE 6 -->
+    <section id="etape-6" class="section step" data-step="6">
+      <h2>Ready-made topology and routing</h2>
+      <p>To get started quickly, the <kbd class="ui violet">Generate topology</kbd> button builds a complete network:</p>
+      <ul class="bullets">
+        <li><strong>LAN A</strong> <code>192.168.1.0/24</code> : PC1, PC2 ;</li>
+        <li><strong>LAN B</strong> <code>192.168.2.0/24</code> : PC3, PC4 ;</li>
+        <li><strong>2 routers</strong> connected through <code>10.0.0.0/24</code>, with <strong>dynamic routing</strong> enabled.</li>
+      </ul>
+
+      <figure class="shot" data-caption="Generated topology: two LANs connected by two routers.">
+        <img src="../images/18-topologie-generee.webp" alt="Generated topology with two routers, two switches, and four PCs" loading="lazy">
+      </figure>
+
+      <div class="callout callout--info">
+        <p><strong>Navigate the canvas:</strong> use the <strong>mouse wheel</strong> to zoom,
+          and <strong>drag an empty area</strong> to move the view.</p>
+      </div>
+
+      <h3>Read a routing table</h3>
+      <p>Select <code>Router1</code>, then click <kbd class="ui">Show routing table</kbd>. It lists
+        <em>directly connected</em> networks and networks learned from other routers. <strong>Dynamic routing</strong> enables or
+        disables route propagation; <kbd class="ui ok">+ Static route</kbd> adds a route manually.</p>
+
+      <figure class="shot" data-caption="Router1 routing table: 192.168.1.0 and 10.0.0.0 are connected; 192.168.2.0 is learned.">
+        <img src="../images/19-table-routage.webp" alt="Router1 routing table" loading="lazy">
+      </figure>
+
+      <h3>Ping and traceroute across networks</h3>
+      <p>Run a Ping Test from <code>PC1</code> to <code>192.168.2.10</code> (PC3). The path crosses both routers:
+        <code>PC1 → Router1 → Router2 → PC3</code>. If the console is not shown automatically, the
+        <strong>path flashes red</strong> on the canvas.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="The ping path flashes red on the canvas.">
+          <img src="../images/22-chemin-rouge.webp" alt="Ping path highlighted in red" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="traceroute shows each hop; show ip route shows the PC's default gateway.">
+          <img src="../images/21-traceroute.webp" alt="traceroute and show ip route commands" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 7 -->
+    <section id="etape-7" class="section step" data-step="7">
+      <h2>Simulate a cable failure</h2>
+      <p>In Design mode, <strong>right-click a cable</strong> to disconnect it (it becomes dashed). Right-click again to reconnect it.
+        Routing recalculates immediately, making cable outages easy to demonstrate.</p>
+
+      <figure class="shot" data-caption="Router1–Router2 cable disconnected: ping fails and the simulator explains why.">
+        <img src="../images/23-cable-debranche.webp" alt="Cable disconnected between two routers and ping failure" loading="lazy">
+      </figure>
+
+      <p>The failure message is educational: it identifies where the packet stopped (“Router1: no route to 192.168.2.10”)
+        and what to check (routing tables and gateways).</p>
+    </section>
+
+    <!-- ÉTAPE 8 -->
+    <section id="etape-8" class="section step" data-step="8">
+      <h2>Simulation mode: watch packets flow</h2>
+      <p>Click <kbd class="ui violet">Simulation</kbd> (next to Design). The topology is then <strong>locked</strong>,
+        and time controls appear at the top of the canvas while the <strong>Data Exchange</strong> panel appears at the bottom.</p>
+
+      <figure class="shot" data-caption="Simulation mode: time controls at the top and event log at the bottom.">
+        <img src="../images/24-mode-simulation.webp" alt="Interface in Simulation mode" loading="lazy">
+      </figure>
+
+      <div class="grid-cards grid-cards--3">
+        <article class="card"><h3>▶ / ⏸</h3><p>Start or pause the simulation clock.</p></article>
+        <article class="card"><h3>⏭ Step</h3><p>Advance one event at a time to inspect an exchange.</p></article>
+        <article class="card"><h3>Speed</h3><p>From 0.25× to 4×. In class, 0.5× is easy to follow.</p></article>
+      </div>
+
+      <p>Start a ping from <strong>Ping Test</strong> (or the console): <strong>small colored dots</strong> move across the cables,
+        with one color per protocol (orange for ARP, blue for ICMP…). The log records every event with its time,
+        device, and action (send, relay, ARP…).</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="ARP frames (orange dots) move across the cables.">
+          <img src="../images/25-trames-animees.webp" alt="Animated frames moving across cables" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Data exchange log: ARP request, response, then ICMP packet.">
+          <img src="../images/26-journal-echange.webp" alt="Data exchange event log" loading="lazy">
+        </figure>
+      </div>
+
+      <h3>Inspect a packet layer by layer</h3>
+      <p>Pause the simulation, then <strong>click a log entry</strong> (or a packet on the canvas). The inspector on the right
+        unfolds layers like a simplified Wireshark: <strong>Ethernet</strong> (source and destination MAC),
+        <strong>IP</strong> (addresses, TTL, protocol), then <strong>ICMP</strong>, <strong>UDP</strong>, or <strong>TCP</strong>.</p>
+
+      <figure class="shot" data-caption="Inspector: IP layer (TTL 63 after one router) and ICMP layer (echo-request).">
+        <img src="../images/28-inspecteur-couches.webp" alt="Packet inspector showing IP and ICMP layers" loading="lazy">
+      </figure>
+
+      <div class="callout callout--tip">
+        <p><strong>For a classroom discussion:</strong> TTL decreases by 1 at every router (64 → 63 → 62), and an ARP request
+          precedes the first packet sent to each new address.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 9 -->
+    <section id="etape-9" class="section step" data-step="9">
+      <h2>The machine desktops</h2>
+      <p>In Simulation mode, <strong>double-click a PC</strong> to open its desktop, complete with familiar software applications.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="PC1 desktop: Terminal, Browser, and Text Editor.">
+          <img src="../images/29-bureau.webp" alt="PC1 desktop with applications" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Manage software: select to install, deselect to uninstall.">
+          <img src="../images/30-gerer-logiciels.webp" alt="Desktop software manager" loading="lazy">
+        </figure>
+      </div>
+
+      <ul class="bullets">
+        <li><strong>Terminal</strong>: command line tools (ping, http, nslookup…).</li>
+        <li><strong>Browser</strong>: enter an address (for example, <code>192.168.1.9/</code> or <code>www.example.com/contact</code>) and click <kbd class="ui">Go</kbd> to visit a web server on the network.</li>
+        <li><strong>Text editor</strong>: create and edit files on the machine. On a web server, these files are what the server delivers (for example, <code>/index.html</code>).</li>
+        <li><strong>Mail client</strong>: send and retrieve email (SMTP / POP3).</li>
+      </ul>
+
+      <div class="duo">
+        <figure class="shot" data-caption="The text editor and /readme.txt file present on every machine.">
+          <img src="../images/31-editeur-texte.webp" alt="PC1 text editor" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Built-in browser: address bar, Go button, and back navigation.">
+          <img src="../images/32-navigateur.webp" alt="Built-in browser on the simulated machine" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 10 -->
+    <section id="etape-10" class="section step" data-step="10">
+      <h2>Save and share</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>My Topologies</h3>
+          <p>Save the topology <strong>with a name</strong> in this browser and reload it later. Useful for keeping multiple labs.</p>
+        </article>
+        <article class="card">
+          <h3>Export / Import</h3>
+          <p><kbd class="ui">Export topology</kbd> creates a <code>.json</code> file to send or archive; <kbd class="ui">Import topology</kbd> reloads it.</p>
+        </article>
+      </div>
+
+      <figure class="shot" data-caption="My Topologies: enter a name, then click Save.">
+        <img src="../images/15-mes-topologies.webp" alt="My Topologies window" loading="lazy">
+      </figure>
+
+      <div class="callout callout--warn">
+        <p><strong>Warning:</strong> “My Topologies” is stored in browser <strong>localStorage</strong>. It will not be available on another computer
+          or after browser data is cleared. Use <strong>Export</strong> to preserve or share a topology.</p>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 11 -->
+    <section id="etape-11" class="section step" data-step="11">
+      <h2>Guided scenarios</h2>
+      <p>The <kbd class="ui">Guided Scenarios</kbd> button provides exercises with <strong>automatic checking</strong>.
+        Three scenarios are included, such as “Connect two LANs with a router” and “Publish a web server.”
+        The <kbd class="ui">+ New scenario</kbd> button lets teachers create their own.</p>
+
+      <figure class="shot" data-caption="A scenario: description, objective, hint, and Verify button.">
+        <img src="../images/16-scenarios.webp" alt="Guided Scenarios window" loading="lazy">
+      </figure>
+
+      <p>Click <kbd class="ui ok">Verify</kbd>: the simulator runs checks in the background and marks each criterion.</p>
+
+      <div class="duo">
+        <figure class="shot" data-caption="Not yet: with one LAN, PC1 cannot reach 192.168.2.10.">
+          <img src="../images/17-scenario-echec.webp" alt="Scenario verification still incomplete" loading="lazy">
+        </figure>
+        <figure class="shot" data-caption="Scenario completed with a two-LAN topology.">
+          <img src="../images/33-scenario-reussi.webp" alt="Scenario verification completed successfully" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ASTUCES -->
+    <section id="astuces" class="section">
+      <h2>Tips and troubleshooting</h2>
+
+      <div class="table-wrap">
+        <table class="cmd-table">
+          <thead><tr><th>Action</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>Click a device in the list</td><td>Add the device to the center of the canvas</td></tr>
+            <tr><td>Drag a device</td><td>Move it</td></tr>
+            <tr><td>Mouse wheel over the canvas</td><td>Zoom in / out</td></tr>
+            <tr><td>Drag an empty area</td><td>Move the view</td></tr>
+            <tr><td>Right-click a cable</td><td>Disconnect / reconnect</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Undo / redo</td></tr>
+            <tr><td>Double-click a PC (Simulation mode)</td><td>Open its desktop</td></tr>
+            <tr><td><kbd class="ui">Delete</kbd> · <kbd class="ui">Clear All</kbd></td><td>Remove the selected device · clear the canvas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Ping fails: what should I check?</summary>
+          <p>Read the message: it identifies where the packet stopped. Then check in this order: cabling
+            (no dashed cable), addresses and masks (same network), PC gateways, and each router's routing table
+            (<code>show ip route</code>).</p>
+        </details>
+        <details>
+          <summary>A ⚠ triangle remains on a device</summary>
+          <p>Select the device: the red Properties panel explains the issue (IP conflict, gateway outside the
+            subnet, invalid address…). Fix it with <kbd class="ui">Edit</kbd>.</p>
+        </details>
+        <details>
+          <summary>I cannot move or add a device</summary>
+          <p>You are in <strong>Simulation</strong> mode: the topology is locked. Switch back to <strong>Design</strong> to edit it.</p>
+        </details>
+        <details>
+          <summary>The http, nslookup, echo, or tcp commands do not respond</summary>
+          <p>They only work in <strong>Simulation</strong> mode and require a configured server (web, DNS, or echo)
+            on a reachable machine.</p>
+        </details>
+        <details>
+          <summary>My topologies disappeared</summary>
+          <p>They are stored in the browser. Remember to <strong>Export</strong> your topologies as <code>.json</code> files regularly.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section outro">
+      <h2>Now try it yourself</h2>
+      <p>You now know how to build, configure, test, and observe a network. Try the
+        “Publish a web server” scenario to go further.</p>
+      <a class="btn btn--primary" href="https://app.network-simulator.com/">Launch Network Simulator ↗</a>
+      <p class="community-prompt">Have a question, improvement idea, or bug to report?</p>
+      <a class="btn btn--community" href="https://community.network-simulator.com/">Contact the community <span aria-hidden="true">↗</span></a>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Tutorial based on the <a href="https://app.network-simulator.com/" target="_blank" rel="noopener">app.network-simulator.com</a> interface · December 2026.
+    Screenshots reflect the online version at that date.</p>
+</footer>
+
+<a href="#haut" class="to-top" id="to-top" aria-label="Back to top">↑</a>
+
+<!-- Visionneuse -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screenshot" hidden>
+  <button class="lightbox__close" id="lb-close" aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Previous screenshot">‹</button>
+  <figure class="lightbox__figure">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-caption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Next screenshot">›</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/script.js"></script>
+</body>
+</html>
